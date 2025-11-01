@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .input-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        .tasks {
+            display: grid;
+            gap: 15px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-text {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .empty {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Mis Tareas</h1>
+
+        <div class="input-box">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Escribe una tarea...">
+                <button onclick="addTask()">Agregar</button>
+            </div>
+        </div>
+
+        <div class="tasks" id="taskList"></div>
+        <div class="empty" id="emptyMessage">No hay tareas. ¡Agrega una para comenzar!</div>
+    </div>
+
+    <script>
+        var tasks = [];
+
+        function addTask() {
+            var input = document.getElementById('taskInput');
+            var text = input.value.trim();
+
+            if (text) {
+                tasks.push({ id: Date.now(), text: text });
+                input.value = '';
+                renderTasks();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(function(task) {
+                return task.id !== id;
+            });
+            renderTasks();
+        }
+
+        function renderTasks() {
+            var taskList = document.getElementById('taskList');
+            var emptyMessage = document.getElementById('emptyMessage');
+
+            if (tasks.length === 0) {
+                taskList.innerHTML = '';
+                emptyMessage.style.display = 'block';
+            } else {
+                emptyMessage.style.display = 'none';
+                var html = '';
+                for (var i = 0; i < tasks.length; i++) {
+                    html += '<div class="task-card">' +
+                            '<div class="task-text">' + tasks[i].text + '</div>' +
+                            '<button class="delete-btn" onclick="deleteTask(' + tasks[i].id + ')">Eliminar</button>' +
+                            '</div>';
+                }
+                taskList.innerHTML = html;
+            }
+        }
+
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        renderTasks();
+    </script>
+</body>
+</html>
