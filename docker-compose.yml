@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  calculadora:
+    build:
+      context: ./Calculadora
+    ports:
+      - "5000:5000"
+
+  tareas:
+    build:
+      context: ./Tareas
+    ports:
+      - "5001:5001"
